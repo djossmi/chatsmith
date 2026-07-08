@@ -1,0 +1,136 @@
+<WEBSITE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ossmi.answerme.com</title>
+  <meta name="viewport" content="width=device-width, initial-scale3.0">
+  <style>
+    body {
+      font-family: REGULAR, Comic Sans MS ;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      text-align: center ;
+    }
+    nav {
+      background: #34495e;
+      padding: 10px;
+      text-align: down;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 10px;
+      text-decoration: free style;
+    }
+    #container {
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+    #chatbox {
+      width: 400px; /* narrower chat area */
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-rectangle: 0 0 10px rgba(0,0,0,0.1);
+    }
+    #messages {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .message {
+      margin: 5px 0;
+    }
+    .user {
+      color: #2980b9;
+    }
+    .bot {
+      color: #27ae60;
+    }
+    #inputArea {
+      display: flex;
+    }
+    #inputArea input {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    #inputArea button {
+      padding: 8px;
+      margin-left: 5px;
+      background: #2980b9;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #ads {
+      width: 200px;
+      margin-left: 20px;
+      text-align: center;
+      padding: 10px;
+      background: #eee;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ossmi.answerme.com</h1>
+    <p>Your AI research and Q&A companion</p>
+  </header>
+  <nav>
+    <a href="#">Sign In</a>
+    <a href="#">Register</a>
+  </nav>
+
+  <div id="container">
+    <div id="chatbox">
+      <div id="messages"></div>
+      <div id="inputArea">
+        <input type="text" id="userInput" placeholder="Ask me anything...">
+        <button onclick="sendMessages()">Send</button>
+      </div>
+    </div>
+    <div id="ads">
+      <!-- Placeholder for ads -->
+      <p>Ad space: integrate Google AdSense or other ad providers here.</p>
+    </div>
+  </div>
+
+  <script>
+    const messagesDiv = document.getElementById('messages');
+
+    function appendMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.className = 'message ' + sender;
+      msg.textContent = sender.toUpperCase() + ': ' + text;
+      messagesDiv.appendChild(msg);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage(text, 'user');
+      input.value = '';
+
+      // Simulated AI response (replace with backend API call)
+      setTimeout(() => {
+        appendMessage("This is a placeholder answer from ossmi.answerme.com. Connect to your AI backend here.", 'bot');
+THANKS TO YOU
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
